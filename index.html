@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive - Form</title>
+    <link rel="stylesheet" href="./src/output.css" />
+  </head>
+  <body class="flex flex-col items-center gap-10 pt-10">
+    <h1 class="text-3xl font-bold">Responsive - Form</h1>
+    <script src="./script.js" defer></script>
+    <form>
+      <!-- field nama -->
+      <div class="container flex flex-col gap-2">
+        <label for="nama"> Nama </label>
+        <input
+          type="text"
+          name="nama"
+          id="nama"
+          class="user-input px-4 py-2 rounded-2xl border border-gray-500"
+          placeholder="Tulis nama kamu"
+        />
+        <p class="error-container mb-2 text-red-500 font-semibold"></p>
+      </div>
+
+      <!-- field email -->
+      <div class="container flex flex-col gap-2">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          class="user-input px-4 py-2 rounded-2xl border border-gray-500"
+          placeholder="Tulis email kamu"
+        />
+        <p class="error-container mb-2 text-red-500 font-semibold"></p>
+      </div>
+
+      <!-- field pesan -->
+      <div class="container flex flex-col gap-2">
+        <label for="pesan">Pesan</label>
+        <textarea
+          name="pesan"
+          id="pesan"
+          class="user-input px-4 py-2 rounded-2xl border border-gray-500"
+          placeholder="Tulis pesan kamu"
+          rows="4"
+        ></textarea>
+        <p class="error-container mb-2 text-red-500 font-semibold"></p>
+      </div>
+
+      <!-- button -->
+      <button
+        type="submit"
+        class="submit-button w-full p-2 rounded-full bg-blue-400 text-white"
+      >
+        Submit
+      </button>
+    </form>
+
+    <!-- modal -->
+    <div
+      class="modal fixed inset-0 flex justify-center items-center transition-all scale-95 duration-300 opacity-0 pointer-events-none"
+    >
+      <!-- overlay -->
+      <div class="overlay absolute inset-0 bg-[rgba(0,0,0,0.5)]"></div>
+      <div
+        class="modal-box relative flex flex-col w-[90%] max-w-md gap-10 z-10 px-4 py-10 rounded-2xl bg-amber-500 text-center"
+      >
+        <h3 class="font-bold text-2xl w-full">Success!!!</h3>
+        <button
+          class="close-button w-full p-1.5 rounded-2xl bg-amber-300 font-semibold"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
