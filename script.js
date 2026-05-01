@@ -1,3 +1,4 @@
+const isSuccess = Math.random() > 0.5;
 const form = document.querySelector('form');
 
 form.addEventListener('submit', function (event) {
@@ -33,10 +34,11 @@ form.addEventListener('submit', function (event) {
       formInputs.forEach((i) => {
         i.disabled = false;
       });
+
       submitButton.disabled = false;
       submitButton.innerText = 'Submit';
       document.body.classList.add('overflow-hidden');
-      renderModal();
+      renderModal(isSuccess);
     }, 500);
   }
 });
@@ -58,7 +60,16 @@ function validateField(inputElement, message) {
 
 const modal = document.querySelector('.modal');
 
-function renderModal() {
+function renderModal(isSuccess) {
+  const title = modal.querySelector('.title');
+  const successMessage = 'Success!!!';
+  const errorMessage = 'Error!!';
+  if (isSuccess) {
+    title.innerText = successMessage;
+  } else {
+    title.innerText = errorMessage;
+  }
+
   modal.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
   modal.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
 }
